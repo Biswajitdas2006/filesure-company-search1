@@ -1,18 +1,5 @@
 import { FilterX, SlidersHorizontal } from 'lucide-react';
-import type { ReactNode } from 'react';
-import type { FilterOption, SearchFilters as SearchFiltersType } from '../types/company';
 import { ALL_FILTER_VALUE } from '../utils/constants';
-
-interface SearchFiltersProps {
-  filters: SearchFiltersType;
-  stateOptions: FilterOption[];
-  statusOptions: FilterOption[];
-  filtersActive: boolean;
-  onStateChange: (state: string) => void;
-  onStatusChange: (status: string) => void;
-  onClearFilters: () => void;
-  exportControls: ReactNode;
-}
 
 export function SearchFilters({
   filters,
@@ -23,7 +10,7 @@ export function SearchFilters({
   onStatusChange,
   onClearFilters,
   exportControls,
-}: SearchFiltersProps) {
+}) {
   return (
     <section
       aria-label="Search filters and export"

@@ -1,8 +1,4 @@
-interface FooterProps {
-  totalCompanies: number;
-}
-
-export function Footer({ totalCompanies }: FooterProps) {
+export function Footer({ totalCompanies }) {
   return (
     <footer className="mt-auto border-t border-sage-border bg-white">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">

@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-FileSure Company Search Platform is a self-contained, client-side web application built with React 19, TypeScript (strict mode), Vite, Tailwind CSS, and Fuse.js. It provides fast, typo-tolerant search, multi-facet filtering, record inspection, and RFC 4180 CSV export over the supplied fictional dataset of 600 Indian companies (`companies.csv` → `src/data/companies.json`).
+FileSure Company Search Platform is a self-contained, client-side web application built with React 19, JavaScript (ES2022), Vite, Tailwind CSS, and Fuse.js. It provides fast, typo-tolerant search, multi-facet filtering, record inspection, and RFC 4180 CSV export over the supplied fictional dataset of 600 Indian companies (`companies.csv` → `src/data/companies.json`).
 
 No backend server, database, authentication layer, or external API is required or introduced. All search indexing, normalization, filtering, and CSV generation execute synchronously inside the browser over the locally bundled dataset.
 
@@ -10,7 +10,7 @@ No backend server, database, authentication layer, or external API is required o
 
 ```mermaid
 flowchart TD
-    U[User] --> UI[React Application - App.tsx]
+    U[User] --> UI[React Application - App.jsx]
     UI --> SB[SearchBar + Query Validation]
     UI --> SF[SearchFilters - State & Status]
     UI --> EB[ExportButton]
@@ -41,24 +41,24 @@ flowchart TD
 The application follows a strict separation of concerns across four layers:
 
 - **Presentation Layer (`src/components/`)**: Stateless and minimally stateful React components responsible for rendering, accessibility, keyboard shortcuts, and visual hierarchy. Wrapped in a top-level `ErrorBoundary`.
-- **State Orchestration Layer (`src/hooks/useCompanySearch.ts`)**: Owns search query state, debouncing (120 ms), active filters, browse-all mode, and pagination (`20` results per page). Memoizes the search engine index, dataset stats, and filter options once per session.
-- **Domain Service Layer (`src/services/`)**: Framework-agnostic TypeScript modules encapsulating data loading, hybrid search indexing and ranking, filtering, and CSV serialization/download.
-- **Utility & Type Layer (`src/utils/`, `src/types/`)**: Shared strict TypeScript interfaces, query normalization, abbreviation expansion, validation, safe highlighting segmentation, currency/date formatting, and deterministic CIN parsing.
+- **State Orchestration Layer (`src/hooks/useCompanySearch.js`)**: Owns search query state, debouncing (120 ms), active filters, browse-all mode, and pagination (`20` results per page). Memoizes the search engine index, dataset stats, and filter options once per session.
+- **Domain Service Layer (`src/services/`)**: Framework-agnostic JavaScript modules encapsulating data loading, hybrid search indexing and ranking, filtering, and CSV serialization/download.
+- **Utility Layer (`src/utils/`)**: Shared query normalization, abbreviation expansion, validation, safe highlighting segmentation, currency/date formatting, and deterministic CIN parsing.
 
 ## 4. Data Flow
 
 1. **Build-time Data Pipeline**: `scripts/generate-dataset.mjs` parses `companies.csv` using an RFC 4180 parser, validates all 600 records (headers, column counts, 21-char CIN format, uniqueness, dates, paid-up capital), and writes `src/data/companies.json` while retaining the exact `raw` CSV object per record.
-2. **Runtime Initialization**: `companyDataService.ts` imports `companies.json` statically. `useCompanySearch` computes `DatasetStats`, sorted `stateOptions`, sorted `statusOptions`, and builds the Fuse.js + deterministic search index once via `useMemo`.
-3. **Search & Filter Execution**: Typing updates `query` immediately (for responsive input and live length/invalid-character warnings) and updates `debouncedQuery` after 120 ms (clearing is instantaneous). `searchEngine.search()` returns ranked `SearchResultItem[]`, which `applyFilters()` narrows by State and Status while preserving rank order.
+2. **Runtime Initialization**: `companyDataService.js` imports `companies.json` statically. `useCompanySearch` computes `datasetStats`, sorted `stateOptions`, sorted `statusOptions`, and builds the Fuse.js + deterministic search index once via `useMemo`.
+3. **Search & Filter Execution**: Typing updates `query` immediately (for responsive input and live length/invalid-character warnings) and updates `debouncedQuery` after 120 ms (clearing is instantaneous). `searchEngine.search()` returns ranked result objects, which `applyFilters()` narrows by State and Status while preserving rank order.
 4. **Pagination & Inspection**: `CompanyList` displays 20 records per page. Clicking **View details** toggles `CompanyDetails`, showing all 7 dataset fields and the structure decoded deterministically from the 21-character CIN.
-5. **CSV Export**: `ExportButton` delegates to `csvService.ts`, exporting either all 600 records or the currently filtered subset using each record's original `raw` fields, guarded against spreadsheet formula injection.
+5. **CSV Export**: `ExportButton` delegates to `csvService.js`, exporting either all 600 records or the currently filtered subset using each record's original `raw` fields, guarded against spreadsheet formula injection.
 
 ## 5. Technology Choices
 
 | Concern | Choice | Rationale |
 | --- | --- | --- |
 | UI Framework | React 19 | Modern component model, predictable rendering, broad familiarity |
-| Language | TypeScript (strict) | Compile-time guarantees across search, CSV, and data contracts |
+| Language | JavaScript (ES2022) | Simple, accessible, zero compile-time type-annotation overhead |
 | Build Tool | Vite 6 | Fast HMR, native ESM, clean static bundle output |
 | Styling | Tailwind CSS 4 | Utility-first styling, tiny CSS payload, consistent design tokens |
 | Icons | Lucide React | Crisp, accessible, tree-shakable vector icons |

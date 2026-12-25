@@ -9,7 +9,6 @@ import {
   MapPin,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import type { SearchResultItem } from '../types/company';
 import {
   DEFAULT_STATUS_BADGE_STYLE,
   MATCH_TYPE_LABELS,
@@ -23,24 +22,16 @@ import {
 import { CompanyDetails } from './CompanyDetails';
 import { HighlightedText } from './HighlightedText';
 
-interface CompanyCardProps {
-  item: SearchResultItem;
-  query: string;
-  showMatchBadge: boolean;
-  isExpanded: boolean;
-  onToggleExpand: () => void;
-}
-
 export function CompanyCard({
   item,
   query,
   showMatchBadge,
   isExpanded,
   onToggleExpand,
-}: CompanyCardProps) {
+}) {
   const { company, matchType, matchedField } = item;
   const [copied, setCopied] = useState(false);
-  const timerRef = useRef<number | null>(null);
+  const timerRef = useRef(null);
 
   useEffect(() => {
     return () => {

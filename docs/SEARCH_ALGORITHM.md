@@ -6,7 +6,7 @@ Pure exact matching fails when users abbreviate (`Pvt Ltd` vs `Private Limited`)
 
 FileSure combines **deterministic tiered matching** (for precision and predictable ranking) with **quality-gated Fuse.js fuzzy matching** (for typo tolerance).
 
-## 2. Query Validation (`src/utils/validation.ts`)
+## 2. Query Validation (`src/utils/validation.js`)
 
 1. Strips invisible Unicode control/format characters (`[\p{Cc}\p{Cf}]`).
 2. Trims leading and trailing whitespace.
@@ -14,7 +14,7 @@ FileSure combines **deterministic tiered matching** (for precision and predictab
 4. Symbol-only input (no `[a-z0-9]` characters, e.g., `!!!@@@`) → marked `isInvalid: true`, skipping search and displaying helpful guidance.
 5. Long input (`> 120` characters) → displays an inline warning and slices `effectiveQuery` to the first 120 characters so fuzzy scoring stays fast and safe.
 
-## 3. Query & Field Normalization (`src/utils/normalizeSearch.ts`)
+## 3. Query & Field Normalization (`src/utils/normalizeSearch.js`)
 
 Every company's current name, previous name(s), and CIN are normalized **once** when the search engine is initialized:
 
@@ -42,7 +42,7 @@ Results are deduplicated by `company.id` (CIN) — each company receives its hig
 
 ## 5. Fuse.js Configuration & Weak-Match Suppression
 
-```ts
+```js
 const FUSE_CONFIG = {
   threshold: 0.38,
   distance: 120,

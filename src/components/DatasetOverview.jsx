@@ -1,11 +1,6 @@
 import { Building2, CheckCircle2, History, MapPin } from 'lucide-react';
-import type { DatasetStats } from '../types/company';
 
-interface DatasetOverviewProps {
-  stats: DatasetStats;
-}
-
-export function DatasetOverview({ stats }: DatasetOverviewProps) {
+export function DatasetOverview({ stats }) {
   const items = [
     {
       label: 'Total Companies',

@@ -121,7 +121,7 @@ describe('createCompanySearchEngine', () => {
       ['stels', 'steels'],
       ['infar', 'infra'],
       ['chemcials', 'chemicals'],
-    ] as const) {
+    ]) {
       const hits = engine.search(typo);
       expect(hits.length).toBeGreaterThan(0);
       expect(

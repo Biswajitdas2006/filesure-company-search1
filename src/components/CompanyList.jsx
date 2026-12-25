@@ -1,28 +1,13 @@
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useState } from 'react';
-import type { SearchFilters, SearchResultItem } from '../types/company';
 import { ALL_FILTER_VALUE, RESULTS_PER_PAGE } from '../utils/constants';
 import { CompanyCard } from './CompanyCard';
 
-interface CompanyListProps {
-  items: SearchResultItem[];
-  totalMatching: number;
-  totalDataset: number;
-  query: string;
-  hasSearchQuery: boolean;
-  filters: SearchFilters;
-  currentPage: number;
-  totalPages: number;
-  onPageChange: (page: number) => void;
-  onRemoveStateFilter: () => void;
-  onRemoveStatusFilter: () => void;
-}
-
-function getPageNumbers(current: number, total: number): Array<number | 'ellipsis'> {
+function getPageNumbers(current, total) {
   if (total <= 7) {
     return Array.from({ length: total }, (_, i) => i + 1);
   }
-  const pages: Array<number | 'ellipsis'> = [1];
+  const pages = [1];
   const start = Math.max(2, current - 1);
   const end = Math.min(total - 1, current + 1);
 
@@ -45,8 +30,8 @@ export function CompanyList({
   onPageChange,
   onRemoveStateFilter,
   onRemoveStatusFilter,
-}: CompanyListProps) {
-  const [expandedId, setExpandedId] = useState<string | null>(null);
+}) {
+  const [expandedId, setExpandedId] = useState(null);
 
   const rangeStart = (currentPage - 1) * RESULTS_PER_PAGE + 1;
   const rangeEnd = Math.min(currentPage * RESULTS_PER_PAGE, totalMatching);

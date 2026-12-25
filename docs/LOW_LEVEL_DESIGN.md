@@ -11,44 +11,42 @@ filesure-company-search/
 │   └── favicon.svg                # FileSure brand icon
 ├── src/
 │   ├── components/
-│   │   ├── Header.tsx             # Branding + record count pill
-│   │   ├── SearchBar.tsx          # Search input, / focus, Esc clear, validation UI
-│   │   ├── DatasetOverview.tsx    # 4 dataset metrics derived from actual records
-│   │   ├── SearchFilters.tsx      # State & Status dropdowns + clear filters
-│   │   ├── ExportButton.tsx       # Export All (600) & Export Filtered (N)
-│   │   ├── HighlightedText.tsx    # Safe React <mark> match highlighter
-│   │   ├── CompanyCard.tsx        # Record card with CIN copy & status/match badges
-│   │   ├── CompanyDetails.tsx     # Expandable raw record + CIN structure panel
-│   │   ├── CompanyList.tsx        # Result count, active filter chips, pagination
-│   │   ├── EmptyState.tsx         # Initial state with sample queries & browse-all
-│   │   ├── NoResults.tsx          # Invalid / filtered-out / unmatched states
-│   │   ├── ErrorBoundary.tsx      # Top-level runtime error boundary
-│   │   └── Footer.tsx             # Branding & fictional-dataset disclaimer
+│   │   ├── Header.jsx             # Branding + record count pill
+│   │   ├── SearchBar.jsx          # Search input, / focus, Esc clear, validation UI
+│   │   ├── DatasetOverview.jsx    # 4 dataset metrics derived from actual records
+│   │   ├── SearchFilters.jsx      # State & Status dropdowns + clear filters
+│   │   ├── ExportButton.jsx       # Export All (600) & Export Filtered (N)
+│   │   ├── HighlightedText.jsx    # Safe React <mark> match highlighter
+│   │   ├── CompanyCard.jsx        # Record card with CIN copy & status/match badges
+│   │   ├── CompanyDetails.jsx     # Expandable raw record + CIN structure panel
+│   │   ├── CompanyList.jsx        # Result count, active filter chips, pagination
+│   │   ├── EmptyState.jsx         # Initial state with sample queries & browse-all
+│   │   ├── NoResults.jsx          # Invalid / filtered-out / unmatched states
+│   │   ├── ErrorBoundary.jsx      # Top-level runtime error boundary
+│   │   └── Footer.jsx             # Branding & fictional-dataset disclaimer
 │   ├── data/
 │   │   └── companies.json         # Generated normalized + raw dataset (600 records)
 │   ├── hooks/
-│   │   └── useCompanySearch.ts    # Debounced query, filters, pagination orchestration
+│   │   └── useCompanySearch.js    # Debounced query, filters, pagination orchestration
 │   ├── services/
-│   │   ├── companyDataService.ts  # Dataset access, filter option counts, stats
-│   │   ├── searchService.ts       # Hybrid deterministic + Fuse.js search engine
-│   │   ├── filterService.ts       # State & Status filtering predicates
-│   │   └── csvService.ts          # Formula-safe RFC 4180 CSV generation & download
-│   ├── types/
-│   │   └── company.ts             # Strict TypeScript interfaces
+│   │   ├── companyDataService.js  # Dataset access, filter option counts, stats
+│   │   ├── searchService.js       # Hybrid deterministic + Fuse.js search engine
+│   │   ├── filterService.js       # State & Status filtering predicates
+│   │   └── csvService.js          # Formula-safe RFC 4180 CSV generation & download
 │   ├── utils/
-│   │   ├── constants.ts           # Thresholds, labels, status styles, sample queries
-│   │   ├── normalizeSearch.ts     # Text/CIN normalization, abbreviations, highlights
-│   │   ├── validation.ts          # Control-char stripping, invalid & length guards
-│   │   └── formatters.ts          # Indian currency, UTC dates, CIN decoder
+│   │   ├── constants.js           # Thresholds, labels, status styles, sample queries
+│   │   ├── normalizeSearch.js     # Text/CIN normalization, abbreviations, highlights
+│   │   ├── validation.js          # Control-char stripping, invalid & length guards
+│   │   └── formatters.js          # Indian currency, UTC dates, CIN decoder
 │   ├── tests/
-│   │   ├── setup.ts               # Testing Library setup
-│   │   ├── dataset.test.ts        # Dataset integrity & counts
-│   │   ├── searchService.test.ts  # Hybrid search & ranking tests
-│   │   ├── filterService.test.ts  # Filter combination tests
-│   │   ├── csvService.test.ts     # Escaping, UTF-8, & formula-injection tests
-│   │   └── App.test.tsx           # End-to-end UI interaction tests
-│   ├── App.tsx                    # Top-level layout composition
-│   ├── main.tsx                   # React root + ErrorBoundary
+│   │   ├── setup.js               # Testing Library setup
+│   │   ├── dataset.test.js        # Dataset integrity & counts
+│   │   ├── searchService.test.js  # Hybrid search & ranking tests
+│   │   ├── filterService.test.js  # Filter combination tests
+│   │   ├── csvService.test.js     # Escaping, UTF-8, & formula-injection tests
+│   │   └── App.test.jsx           # End-to-end UI interaction tests
+│   ├── App.jsx                    # Top-level layout composition
+│   ├── main.jsx                   # React root + ErrorBoundary
 │   └── index.css                  # Tailwind CSS v4 + FileSure theme tokens
 ├── docs/                          # Architecture, HLD, LLD, search, data & test docs
 ├── ai-chats/README.md             # Guide for unedited AI chat export submission
@@ -56,7 +54,7 @@ filesure-company-search/
 └── package.json                   # Scripts & dependencies
 ```
 
-## 2. Core TypeScript Interfaces (`src/types/company.ts`)
+## 2. Core Data Structures
 
 - `RawCompanyRecord`: Exact 7 string columns matching `companies.csv`.
 - `Company`: Normalized record (`id`, `cin`, `name`, `previousNames`, `state`, `incorporated`, `status`, `paidUpCapitalInr`, `raw`).
@@ -99,21 +97,21 @@ sequenceDiagram
 
 | Module | Function | Signature | Purpose |
 | --- | --- | --- | --- |
-| `companyDataService.ts` | `getAllCompanies` | `() => readonly Company[]` | Returns all 600 normalized records |
-| `companyDataService.ts` | `getStateOptions` | `(companies?) => FilterOption[]` | Sorted distinct states with counts |
-| `companyDataService.ts` | `getStatusOptions` | `(companies?) => FilterOption[]` | Distinct statuses sorted by count desc |
-| `companyDataService.ts` | `getDatasetStats` | `(companies?) => DatasetStats` | Aggregates actual directory stats |
-| `validation.ts` | `validateSearchQuery` | `(rawQuery: string) => QueryValidationResult` | Strips control chars, guards invalid & >120-char queries |
-| `normalizeSearch.ts` | `normalizeCompanyName` | `(value: string) => string` | Lowercases, strips punctuation, expands abbreviations |
-| `normalizeSearch.ts` | `normalizeCin` | `(value: string) => string` | Uppercase alphanumeric string for CIN matching |
-| `normalizeSearch.ts` | `getHighlightSegments` | `(text: string, query: string) => HighlightSegment[]` | Produces safe `<mark>` highlight ranges |
-| `searchService.ts` | `createCompanySearchEngine` | `(companies: readonly Company[]) => CompanySearchEngine` | Builds pre-normalized index + Fuse.js instance |
-| `filterService.ts` | `applyFilters` | `(results: readonly SearchResultItem[], filters: SearchFilters) => SearchResultItem[]` | Applies state & status filters while preserving order |
-| `csvService.ts` | `neutralizeCsvFormula` | `(value: string) => string` | Prefixes formula triggers (`=`, `+`, `-`, `@`, `\t`, `\r`) with `'` |
-| `csvService.ts` | `escapeCsvCell` | `(value: string) => string` | Neutralizes formulas and applies RFC 4180 quoting |
-| `csvService.ts` | `generateCompaniesCsv` | `(companies, options?) => string` | Builds UTF-8 CSV with CRLF rows and optional BOM |
-| `csvService.ts` | `downloadCompaniesCsv` | `(companies, scope) => { filename, count }` | Triggers browser download & revokes Blob URL |
-| `formatters.ts` | `decodeCinMetadata` | `(cin: string) => CinMetadata \| null` | Parses 21-char Indian CIN segments |
+| `companyDataService.js` | `getAllCompanies` | `() => Company[]` | Returns all 600 normalized records |
+| `companyDataService.js` | `getStateOptions` | `(companies?) => FilterOption[]` | Sorted distinct states with counts |
+| `companyDataService.js` | `getStatusOptions` | `(companies?) => FilterOption[]` | Distinct statuses sorted by count desc |
+| `companyDataService.js` | `getDatasetStats` | `(companies?) => DatasetStats` | Aggregates actual directory stats |
+| `validation.js` | `validateSearchQuery` | `(rawQuery) => QueryValidationResult` | Strips control chars, guards invalid & >120-char queries |
+| `normalizeSearch.js` | `normalizeCompanyName` | `(value) => string` | Lowercases, strips punctuation, expands abbreviations |
+| `normalizeSearch.js` | `normalizeCin` | `(value) => string` | Uppercase alphanumeric string for CIN matching |
+| `normalizeSearch.js` | `getHighlightSegments` | `(text, query) => HighlightSegment[]` | Produces safe `<mark>` highlight ranges |
+| `searchService.js` | `createCompanySearchEngine` | `(companies) => CompanySearchEngine` | Builds pre-normalized index + Fuse.js instance |
+| `filterService.js` | `applyFilters` | `(results, filters) => SearchResultItem[]` | Applies state & status filters while preserving order |
+| `csvService.js` | `neutralizeCsvFormula` | `(value) => string` | Prefixes formula triggers (`=`, `+`, `-`, `@`, `\t`, `\r`) with `'` |
+| `csvService.js` | `escapeCsvCell` | `(value) => string` | Neutralizes formulas and applies RFC 4180 quoting |
+| `csvService.js` | `generateCompaniesCsv` | `(companies, options?) => string` | Builds UTF-8 CSV with CRLF rows and optional BOM |
+| `csvService.js` | `downloadCompaniesCsv` | `(companies, scope) => { filename, count }` | Triggers browser download & revokes Blob URL |
+| `formatters.js` | `decodeCinMetadata` | `(cin) => CinMetadata \| null` | Parses 21-char Indian CIN segments |
 
 ## 5. State Management
 
@@ -131,4 +129,4 @@ Component-local ephemeral state is intentionally minimal:
 
 ## 6. Testing Approach
 
-Tests reside in `src/tests/` and run with Vitest in a `jsdom` environment. Each layer is validated independently (dataset integrity, search ranking, filtering, CSV escaping/formula protection) and together via `App.test.tsx` simulating real user interactions with `@testing-library/user-event`.
+Tests reside in `src/tests/` and run with Vitest in a `jsdom` environment. Each layer is validated independently (dataset integrity, search ranking, filtering, CSV escaping/formula protection) and together via `App.test.jsx` simulating real user interactions with `@testing-library/user-event`.

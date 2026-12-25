@@ -7,13 +7,12 @@ import {
 } from '../services/companyDataService';
 import { applyFilters, hasActiveFilters } from '../services/filterService';
 import { createCompanySearchEngine } from '../services/searchService';
-import type { SearchFilters, SearchResultItem } from '../types/company';
 import { ALL_FILTER_VALUE, RESULTS_PER_PAGE } from '../utils/constants';
 import { validateSearchQuery } from '../utils/validation';
 
 const SEARCH_DEBOUNCE_MS = 120;
 
-const DEFAULT_FILTERS: SearchFilters = {
+const DEFAULT_FILTERS = {
   state: ALL_FILTER_VALUE,
   status: ALL_FILTER_VALUE,
 };
@@ -21,7 +20,7 @@ const DEFAULT_FILTERS: SearchFilters = {
 export function useCompanySearch() {
   const [query, setQueryState] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
-  const [filters, setFilters] = useState<SearchFilters>(DEFAULT_FILTERS);
+  const [filters, setFilters] = useState(DEFAULT_FILTERS);
   const [isBrowsingAll, setIsBrowsingAll] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -55,7 +54,7 @@ export function useCompanySearch() {
 
   const isSearching = query.trim() !== debouncedQuery.trim();
 
-  const rawResults: SearchResultItem[] = useMemo(() => {
+  const rawResults = useMemo(() => {
     if (queryValidation.isInvalid) {
       return [];
     }
@@ -96,7 +95,7 @@ export function useCompanySearch() {
     [filteredResults],
   );
 
-  const setQuery = useCallback((nextQuery: string) => {
+  const setQuery = useCallback((nextQuery) => {
     setQueryState(nextQuery);
     setCurrentPage(1);
     if (nextQuery.trim()) {
@@ -104,19 +103,19 @@ export function useCompanySearch() {
     }
   }, []);
 
-  const applySampleQuery = useCallback((sampleQuery: string) => {
+  const applySampleQuery = useCallback((sampleQuery) => {
     setQueryState(sampleQuery);
     setDebouncedQuery(sampleQuery);
     setCurrentPage(1);
     setIsBrowsingAll(false);
   }, []);
 
-  const setStateFilter = useCallback((state: string) => {
+  const setStateFilter = useCallback((state) => {
     setFilters((prev) => ({ ...prev, state }));
     setCurrentPage(1);
   }, []);
 
-  const setStatusFilter = useCallback((status: string) => {
+  const setStatusFilter = useCallback((status) => {
     setFilters((prev) => ({ ...prev, status }));
     setCurrentPage(1);
   }, []);

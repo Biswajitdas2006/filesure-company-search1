@@ -1,4 +1,3 @@
-import type { QueryValidationResult } from '../types/company';
 import { MAX_QUERY_LENGTH } from './constants';
 
 const CONTROL_CHAR_PATTERN = /[\p{Cc}\p{Cf}]/gu;
@@ -7,7 +6,7 @@ const CONTROL_CHAR_PATTERN = /[\p{Cc}\p{Cf}]/gu;
  * Strips non-printable control characters and validates length/usability
  * before passing user input to the search engine.
  */
-export function validateSearchQuery(rawQuery: string): QueryValidationResult {
+export function validateSearchQuery(rawQuery) {
   const sanitized = rawQuery.replace(CONTROL_CHAR_PATTERN, '');
   const trimmedQuery = sanitized.trim();
 

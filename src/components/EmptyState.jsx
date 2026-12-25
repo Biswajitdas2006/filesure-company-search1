@@ -1,17 +1,11 @@
 import { ArrowRight, BookOpen, Fingerprint, History, Search } from 'lucide-react';
 import { SAMPLE_QUERIES } from '../utils/constants';
 
-interface EmptyStateProps {
-  totalCompanies: number;
-  onSelectSample: (query: string) => void;
-  onBrowseAll: () => void;
-}
-
 export function EmptyState({
   totalCompanies,
   onSelectSample,
   onBrowseAll,
-}: EmptyStateProps) {
+}) {
   return (
     <section
       aria-label="Search guidance"

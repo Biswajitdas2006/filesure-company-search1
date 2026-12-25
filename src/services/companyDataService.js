@@ -1,22 +1,19 @@
 import companiesJson from '../data/companies.json';
-import type { Company, DatasetStats, FilterOption } from '../types/company';
 
-const ALL_COMPANIES: readonly Company[] = companiesJson as Company[];
+const ALL_COMPANIES = companiesJson;
 
 /**
  * Returns all normalized company records from the bundled 600-company dataset.
  */
-export function getAllCompanies(): readonly Company[] {
+export function getAllCompanies() {
   return ALL_COMPANIES;
 }
 
 /**
  * Extracts unique state options sorted alphabetically with exact record counts.
  */
-export function getStateOptions(
-  companies: readonly Company[] = ALL_COMPANIES,
-): FilterOption[] {
-  const counts = new Map<string, number>();
+export function getStateOptions(companies = ALL_COMPANIES) {
+  const counts = new Map();
   for (const company of companies) {
     counts.set(company.state, (counts.get(company.state) ?? 0) + 1);
   }
@@ -28,10 +25,8 @@ export function getStateOptions(
 /**
  * Extracts unique status options sorted by record count (descending) then name.
  */
-export function getStatusOptions(
-  companies: readonly Company[] = ALL_COMPANIES,
-): FilterOption[] {
-  const counts = new Map<string, number>();
+export function getStatusOptions(companies = ALL_COMPANIES) {
+  const counts = new Map();
   for (const company of companies) {
     counts.set(company.status, (counts.get(company.status) ?? 0) + 1);
   }
@@ -43,11 +38,9 @@ export function getStatusOptions(
 /**
  * Calculates summary statistics strictly from the actual dataset records.
  */
-export function getDatasetStats(
-  companies: readonly Company[] = ALL_COMPANIES,
-): DatasetStats {
-  const states = new Set<string>();
-  const nameCounts = new Map<string, number>();
+export function getDatasetStats(companies = ALL_COMPANIES) {
+  const states = new Set();
+  const nameCounts = new Map();
   let activeCompanies = 0;
   let companiesWithPreviousName = 0;
   let totalPaidUpCapitalInr = 0;

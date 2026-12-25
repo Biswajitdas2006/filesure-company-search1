@@ -6,9 +6,6 @@ dist/
 dist-ssr/
 *.local
 
-# TypeScript incremental build cache
-*.tsbuildinfo
-
 # Logs
 npm-debug.log*
 yarn-debug.log*

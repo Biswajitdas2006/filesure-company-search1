@@ -1,41 +1,29 @@
 import { AlertTriangle, RotateCcw } from 'lucide-react';
-import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { Component } from 'react';
 
-interface ErrorBoundaryProps {
-  children: ReactNode;
-}
-
-interface ErrorBoundaryState {
-  hasError: boolean;
-  errorMessage: string;
-}
-
-export class ErrorBoundary extends Component<
-  ErrorBoundaryProps,
-  ErrorBoundaryState
-> {
-  public state: ErrorBoundaryState = {
+export class ErrorBoundary extends Component {
+  state = {
     hasError: false,
     errorMessage: '',
   };
 
-  public static getDerivedStateFromError(error: Error): ErrorBoundaryState {
+  static getDerivedStateFromError(error) {
     return {
       hasError: true,
       errorMessage: error.message || 'An unexpected rendering error occurred.',
     };
   }
 
-  public componentDidCatch(error: Error, info: ErrorInfo) {
+  componentDidCatch(error, info) {
     console.error('FileSure ErrorBoundary caught an error:', error, info);
   }
 
-  private handleReload = () => {
+  handleReload = () => {
     this.setState({ hasError: false, errorMessage: '' });
     window.location.reload();
   };
 
-  public render() {
+  render() {
     if (this.state.hasError) {
       return (
         <main className="flex min-h-screen items-center justify-center bg-canvas px-4 py-12">

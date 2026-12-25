@@ -16,7 +16,7 @@ describe('Company dataset integrity', () => {
   });
 
   it('has unique, valid 21-character CINs for every record', () => {
-    const seen = new Set<string>();
+    const seen = new Set();
     for (const company of companies) {
       expect(company.cin).toMatch(CIN_REGEX);
       expect(company.id).toBe(company.cin);

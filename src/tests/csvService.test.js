@@ -6,7 +6,6 @@ import {
   generateCompaniesCsv,
   neutralizeCsvFormula,
 } from '../services/csvService';
-import type { Company } from '../types/company';
 
 describe('csvService', () => {
   const companies = getAllCompanies();
@@ -51,7 +50,7 @@ describe('csvService', () => {
       `"'=HYPERLINK(""http://example.com"")"`,
     );
 
-    const malicious: Company = {
+    const malicious = {
       id: 'U00000MH2020PTC000001',
       cin: 'U00000MH2020PTC000001',
       name: '=1+1',

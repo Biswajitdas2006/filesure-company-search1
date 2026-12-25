@@ -1,16 +1,5 @@
 import { FilterX, RotateCcw, SearchX } from 'lucide-react';
-import type { SearchFilters } from '../types/company';
 import { ALL_FILTER_VALUE } from '../utils/constants';
-
-interface NoResultsProps {
-  query: string;
-  isInvalidQuery: boolean;
-  filtersActive: boolean;
-  filters: SearchFilters;
-  rawResultCount: number;
-  onClearFilters: () => void;
-  onClearAll: () => void;
-}
 
 export function NoResults({
   query,
@@ -20,9 +9,9 @@ export function NoResults({
   rawResultCount,
   onClearFilters,
   onClearAll,
-}: NoResultsProps) {
+}) {
   const filteredOut = !isInvalidQuery && filtersActive && rawResultCount > 0;
-  const activeFilterSummary: string[] = [];
+  const activeFilterSummary = [];
   if (filters.state !== ALL_FILTER_VALUE) {
     activeFilterSummary.push(`State: ${filters.state}`);
   }

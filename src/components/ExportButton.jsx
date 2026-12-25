@@ -1,23 +1,14 @@
 import { Check, Download } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { downloadCompaniesCsv } from '../services/csvService';
-import type { Company } from '../types/company';
-
-interface ExportButtonProps {
-  allCompanies: readonly Company[];
-  filteredCompanies: readonly Company[];
-  showFilteredExport: boolean;
-}
 
 export function ExportButton({
   allCompanies,
   filteredCompanies,
   showFilteredExport,
-}: ExportButtonProps) {
-  const [downloadedScope, setDownloadedScope] = useState<'all' | 'filtered' | null>(
-    null,
-  );
-  const timerRef = useRef<number | null>(null);
+}) {
+  const [downloadedScope, setDownloadedScope] = useState(null);
+  const timerRef = useRef(null);
 
   useEffect(() => {
     return () => {
@@ -27,7 +18,7 @@ export function ExportButton({
     };
   }, []);
 
-  function handleExport(scope: 'all' | 'filtered') {
+  function handleExport(scope) {
     const target = scope === 'all' ? allCompanies : filteredCompanies;
     if (target.length === 0) return;
 

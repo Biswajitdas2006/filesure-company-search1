@@ -1,16 +1,10 @@
-import type { Company } from '../types/company';
 import {
   decodeCinMetadata,
   formatDate,
   formatInrExact,
 } from '../utils/formatters';
 
-interface CompanyDetailsProps {
-  id: string;
-  company: Company;
-}
-
-export function CompanyDetails({ id, company }: CompanyDetailsProps) {
+export function CompanyDetails({ id, company }) {
   const cinMeta = decodeCinMetadata(company.cin);
 
   return (

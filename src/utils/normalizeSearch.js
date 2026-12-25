@@ -2,7 +2,7 @@
  * Common Indian corporate abbreviations mapped to canonical expanded tokens
  * so queries like "Pvt Ltd" match "Private Limited" and vice versa.
  */
-const ABBREVIATION_MAP: Readonly<Record<string, string>> = {
+const ABBREVIATION_MAP = {
   pvt: 'private',
   ltd: 'limited',
   co: 'company',
@@ -26,7 +26,7 @@ const ABBREVIATION_MAP: Readonly<Record<string, string>> = {
  * Strips punctuation and collapses whitespace while preserving lowercase
  * alphanumeric tokens for consistent comparison and display highlighting.
  */
-export function normalizeText(value: string): string {
+export function normalizeText(value) {
   return value
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, ' ')
@@ -38,7 +38,7 @@ export function normalizeText(value: string): string {
  * Normalizes a company name or search query by stripping punctuation,
  * collapsing whitespace, and expanding common Indian corporate abbreviations.
  */
-export function normalizeCompanyName(value: string): string {
+export function normalizeCompanyName(value) {
   const base = normalizeText(value);
   if (!base) return '';
 
@@ -52,14 +52,14 @@ export function normalizeCompanyName(value: string): string {
  * Produces a compact uppercase alphanumeric string used strictly for
  * CIN matching (ignoring surrounding spaces, hyphens, or accidental separators).
  */
-export function normalizeCin(value: string): string {
+export function normalizeCin(value) {
   return value.toUpperCase().replace(/[^A-Z0-9]/g, '');
 }
 
 /**
  * Splits normalized text into unique non-empty tokens.
  */
-export function tokenize(value: string): string[] {
+export function tokenize(value) {
   const normalized = normalizeCompanyName(value);
   return normalized ? normalized.split(' ') : [];
 }
@@ -69,23 +69,13 @@ export function tokenize(value: string): string[] {
  * lowercase-only word structure, suggesting the user may be entering a CIN
  * or partial CIN.
  */
-export function looksLikeCinQuery(value: string): boolean {
+export function looksLikeCinQuery(value) {
   const compact = normalizeCin(value);
   if (compact.length < 4 || compact.length > 23) return false;
   return /^[A-Z0-9]+$/.test(compact) && /\d/.test(compact);
 }
 
-/**
- * Computes safe highlight segments for a target display string without ever
- * generating HTML strings. Matches raw substring first, then individual
- * query tokens (including abbreviation pairs like "pvt" -> "Private").
- */
-export interface HighlightSegment {
-  text: string;
-  highlighted: boolean;
-}
-
-const REVERSE_TERM_ALIASES: Readonly<Record<string, string[]>> = {
+const REVERSE_TERM_ALIASES = {
   pvt: ['private', 'pvt'],
   private: ['private', 'pvt'],
   ltd: ['limited', 'ltd'],
@@ -98,10 +88,12 @@ const REVERSE_TERM_ALIASES: Readonly<Record<string, string[]>> = {
   corporation: ['corporation', 'corp'],
 };
 
-export function getHighlightSegments(
-  text: string,
-  query: string,
-): HighlightSegment[] {
+/**
+ * Computes safe highlight segments for a target display string without ever
+ * generating HTML strings. Matches raw substring first, then individual
+ * query tokens (including abbreviation pairs like "pvt" -> "Private").
+ */
+export function getHighlightSegments(text, query) {
   const trimmed = query.trim();
   if (!trimmed || !text) {
     return [{ text, highlighted: false }];
@@ -113,7 +105,7 @@ export function getHighlightSegments(
   // Direct case-insensitive substring match takes priority for crisp highlighting.
   const directIdx = lowerText.indexOf(lowerQuery);
   if (directIdx !== -1 && lowerQuery.length > 0) {
-    const segments: HighlightSegment[] = [];
+    const segments = [];
     if (directIdx > 0) {
       segments.push({ text: text.slice(0, directIdx), highlighted: false });
     }
@@ -139,7 +131,7 @@ export function getHighlightSegments(
     return [{ text, highlighted: false }];
   }
 
-  const termSet = new Set<string>();
+  const termSet = new Set();
   for (const token of rawTokens) {
     const aliases = REVERSE_TERM_ALIASES[token];
     if (aliases) {
@@ -149,7 +141,7 @@ export function getHighlightSegments(
     }
   }
 
-  const ranges: Array<[number, number]> = [];
+  const ranges = [];
   for (const term of termSet) {
     let searchFrom = 0;
     while (searchFrom < lowerText.length) {
@@ -166,7 +158,7 @@ export function getHighlightSegments(
 
   // Merge overlapping or adjacent highlight ranges.
   ranges.sort((a, b) => a[0] - b[0]);
-  const merged: Array<[number, number]> = [ranges[0]];
+  const merged = [ranges[0]];
   for (let i = 1; i < ranges.length; i++) {
     const current = ranges[i];
     const last = merged[merged.length - 1];
@@ -177,7 +169,7 @@ export function getHighlightSegments(
     }
   }
 
-  const segments: HighlightSegment[] = [];
+  const segments = [];
   let cursor = 0;
   for (const [start, end] of merged) {
     if (start > cursor) {

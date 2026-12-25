@@ -1,4 +1,3 @@
-import type { Company } from '../types/company';
 import { CSV_HEADERS } from '../utils/constants';
 
 /**
@@ -11,7 +10,7 @@ const FORMULA_PREFIX_PATTERN = /^[=+\-@\t\r]/;
  * Neutralizes spreadsheet formula injection by prefixing risky string cells
  * with a single quote, following OWASP CSV injection mitigation guidance.
  */
-export function neutralizeCsvFormula(value: string): string {
+export function neutralizeCsvFormula(value) {
   if (FORMULA_PREFIX_PATTERN.test(value)) {
     return `'${value}`;
   }
@@ -22,7 +21,7 @@ export function neutralizeCsvFormula(value: string): string {
  * Escapes a single CSV field according to RFC 4180 after neutralizing
  * potential formula prefixes.
  */
-export function escapeCsvCell(value: string): string {
+export function escapeCsvCell(value) {
   const safeValue = neutralizeCsvFormula(value);
   const needsQuotes = /[",\r\n]/.test(safeValue);
   if (!needsQuotes) return safeValue;
@@ -33,10 +32,7 @@ export function escapeCsvCell(value: string): string {
  * Serializes company records into a UTF-8 RFC 4180 CSV string using the
  * preserved original raw column values so no dataset fidelity is lost.
  */
-export function generateCompaniesCsv(
-  companies: readonly Company[],
-  options: { includeBom?: boolean } = {},
-): string {
+export function generateCompaniesCsv(companies, options = {}) {
   const { includeBom = true } = options;
   const headerLine = CSV_HEADERS.map((h) => escapeCsvCell(h)).join(',');
 
@@ -52,11 +48,7 @@ export function generateCompaniesCsv(
 /**
  * Builds a descriptive, filesystem-safe download filename for CSV exports.
  */
-export function buildCsvFilename(
-  scope: 'all' | 'filtered',
-  recordCount: number,
-  date: Date = new Date(),
-): string {
+export function buildCsvFilename(scope, recordCount, date = new Date()) {
   const dateStamp = date.toISOString().slice(0, 10);
   return `filesure-companies-${scope}-${recordCount}-${dateStamp}.csv`;
 }
@@ -64,10 +56,7 @@ export function buildCsvFilename(
 /**
  * Triggers a browser file download for the given UTF-8 CSV content.
  */
-export function downloadCompaniesCsv(
-  companies: readonly Company[],
-  scope: 'all' | 'filtered',
-): { filename: string; count: number } {
+export function downloadCompaniesCsv(companies, scope) {
   const csv = generateCompaniesCsv(companies, { includeBom: true });
   const filename = buildCsvFilename(scope, companies.length);
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });

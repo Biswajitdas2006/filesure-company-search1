@@ -1,15 +1,6 @@
 import { AlertCircle, Loader2, Search, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import type { QueryValidationResult } from '../types/company';
 import { MAX_QUERY_LENGTH } from '../utils/constants';
-
-interface SearchBarProps {
-  value: string;
-  onChange: (value: string) => void;
-  onClear: () => void;
-  isSearching: boolean;
-  validation: QueryValidationResult;
-}
 
 export function SearchBar({
   value,
@@ -17,15 +8,15 @@ export function SearchBar({
   onClear,
   isSearching,
   validation,
-}: SearchBarProps) {
-  const inputRef = useRef<HTMLInputElement>(null);
+}) {
+  const inputRef = useRef(null);
 
   useEffect(() => {
-    function handleGlobalKeyDown(event: KeyboardEvent) {
+    function handleGlobalKeyDown(event) {
       if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) {
         return;
       }
-      const target = event.target as HTMLElement | null;
+      const target = event.target;
       const isEditable =
         target?.tagName === 'INPUT' ||
         target?.tagName === 'TEXTAREA' ||

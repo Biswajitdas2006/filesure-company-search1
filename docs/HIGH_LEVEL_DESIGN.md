@@ -31,7 +31,7 @@ The FileSure Company Search Platform enables Chartered Accountants, lawyers, bus
 - **Performance**: Sub-10 ms search execution across 600 records; 120 ms input debounce prevents redundant work during rapid typing; 20-card pagination keeps DOM small.
 - **Security**: Zero raw HTML rendering (`HighlightedText` uses React elements); OWASP CSV formula injection neutralization; strict security headers in `vercel.json`; zero unnecessary external network requests.
 - **Accessibility**: Semantic landmarks, labeled form controls, keyboard shortcuts (`/` to focus search, `Escape` to clear), `aria-expanded` / `aria-controls` on details panels, and `aria-live` announcements for counts and warnings.
-- **Maintainability**: TypeScript `strict` mode, modular services separated from UI components, ESLint + Vitest verification.
+- **Maintainability**: Clean ES2022 JavaScript, modular services separated from UI components, ESLint + Vitest verification.
 
 ## 5. System Context Diagram
 
@@ -53,7 +53,7 @@ flowchart LR
 flowchart TB
     subgraph Browser["Browser Runtime"]
         EB["ErrorBoundary"]
-        APP["App.tsx"]
+        APP["App.jsx"]
         HDR["Header"]
         SB["SearchBar"]
         DO["DatasetOverview"]

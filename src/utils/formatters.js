@@ -1,5 +1,3 @@
-import type { CinMetadata } from '../types/company';
-
 const INDIAN_CURRENCY_FORMATTER = new Intl.NumberFormat('en-IN', {
   style: 'currency',
   currency: 'INR',
@@ -16,7 +14,7 @@ const DATE_FORMATTER = new Intl.DateTimeFormat('en-IN', {
 /**
  * Formats an exact INR integer using Indian digit grouping (e.g., ₹1,42,00,000).
  */
-export function formatInrExact(amount: number): string {
+export function formatInrExact(amount) {
   return INDIAN_CURRENCY_FORMATTER.format(amount);
 }
 
@@ -24,7 +22,7 @@ export function formatInrExact(amount: number): string {
  * Formats INR into a concise Indian scale representation (Cr / Lakh)
  * for rapid visual comparison across similar company names.
  */
-export function formatInrCompact(amount: number): string {
+export function formatInrCompact(amount) {
   if (amount >= 10_000_000) {
     const cr = amount / 10_000_000;
     return `₹${Number.isInteger(cr) ? cr.toFixed(0) : cr.toFixed(2).replace(/0$/, '')} Cr`;
@@ -40,7 +38,7 @@ export function formatInrCompact(amount: number): string {
  * Formats an ISO YYYY-MM-DD incorporation date into a readable Indian format
  * (e.g., 22 Jul 2023) using UTC to avoid timezone day-shift bugs.
  */
-export function formatDate(isoDate: string): string {
+export function formatDate(isoDate) {
   const parts = isoDate.split('-').map(Number);
   if (parts.length !== 3 || parts.some((n) => Number.isNaN(n))) {
     return isoDate;
@@ -53,7 +51,7 @@ export function formatDate(isoDate: string): string {
  * Deterministically decodes the standard 21-character Indian CIN structure.
  * Every returned value is derived strictly from the CIN string itself.
  */
-export function decodeCinMetadata(cin: string): CinMetadata | null {
+export function decodeCinMetadata(cin) {
   const match = cin.match(/^([UL])(\d{5})([A-Z]{2})(\d{4})([A-Z]{3})(\d{6})$/);
   if (!match) return null;
 

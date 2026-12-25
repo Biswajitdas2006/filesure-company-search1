@@ -1,10 +1,4 @@
 import Fuse from 'fuse.js';
-import type {
-  Company,
-  MatchType,
-  MatchedField,
-  SearchResultItem,
-} from '../types/company';
 import {
   FUSE_CONFIG,
   FUZZY_CIN_CONFIG,
@@ -19,21 +13,7 @@ import {
 } from '../utils/normalizeSearch';
 import { validateSearchQuery } from '../utils/validation';
 
-interface IndexedCompany {
-  company: Company;
-  normalizedName: string;
-  nameTokens: string[];
-  normalizedPreviousNames: string[];
-  previousNameTokens: string[][];
-  normalizedCin: string;
-}
-
-export interface CompanySearchEngine {
-  search: (rawQuery: string) => SearchResultItem[];
-  getAllAsResults: () => SearchResultItem[];
-}
-
-function buildIndexEntry(company: Company): IndexedCompany {
+function buildIndexEntry(company) {
   const normalizedName = normalizeCompanyName(company.name);
   const normalizedPreviousNames = company.previousNames.map((n) =>
     normalizeCompanyName(n),
@@ -51,15 +31,12 @@ function buildIndexEntry(company: Company): IndexedCompany {
   };
 }
 
-function closenessRatio(queryLength: number, targetLength: number): number {
+function closenessRatio(queryLength, targetLength) {
   if (targetLength <= 0) return 0;
   return Math.min(1, queryLength / targetLength);
 }
 
-function allTokensMatchPrefixes(
-  queryTokens: string[],
-  targetTokens: string[],
-): boolean {
+function allTokensMatchPrefixes(queryTokens, targetTokens) {
   if (queryTokens.length === 0 || targetTokens.length === 0) return false;
   return queryTokens.every((qt) =>
     targetTokens.some((tt) => tt.startsWith(qt)),
@@ -67,17 +44,12 @@ function allTokensMatchPrefixes(
 }
 
 function evaluateDeterministicMatch(
-  entry: IndexedCompany,
-  normalizedQuery: string,
-  queryTokens: string[],
-  compactCinQuery: string,
-  isCinLike: boolean,
-): {
-  score: number;
-  matchType: MatchType;
-  matchedField: MatchedField;
-  matchedValue: string;
-} | null {
+  entry,
+  normalizedQuery,
+  queryTokens,
+  compactCinQuery,
+  isCinLike,
+) {
   const { company } = entry;
 
   // Tier 1: Exact CIN match
@@ -230,16 +202,14 @@ function evaluateDeterministicMatch(
  * insertions, deletions, substitutions, and adjacent transpositions
  * (e.g., "BW" <-> "WB" in a CIN, or "argo" <-> "agro" in a company name).
  */
-function damerauLevenshtein(a: string, b: string): number {
+function damerauLevenshtein(a, b) {
   if (a === b) return 0;
   const m = a.length;
   const n = b.length;
   if (m === 0) return n;
   if (n === 0) return m;
 
-  const dp: number[][] = Array.from({ length: m + 1 }, () =>
-    new Array<number>(n + 1).fill(0),
-  );
+  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
   for (let i = 0; i <= m; i++) dp[i][0] = i;
   for (let j = 0; j <= n; j++) dp[0][j] = j;
 
@@ -259,10 +229,7 @@ function damerauLevenshtein(a: string, b: string): number {
   return dp[m][n];
 }
 
-function scoreFuzzyTokenMatch(
-  queryTokens: string[],
-  targetTokens: string[],
-): number | null {
+function scoreFuzzyTokenMatch(queryTokens, targetTokens) {
   const meaningful = queryTokens.filter((t) => t.length >= 2);
   if (meaningful.length === 0 || targetTokens.length === 0) return null;
 
@@ -310,14 +277,11 @@ function scoreFuzzyTokenMatch(
   return Math.max(0.1, 1 - avgDistance);
 }
 
-function passesFuzzyQualityGate(
-  queryTokens: string[],
-  targetTokens: string[],
-): boolean {
+function passesFuzzyQualityGate(queryTokens, targetTokens) {
   return scoreFuzzyTokenMatch(queryTokens, targetTokens) !== null;
 }
 
-function compareResults(a: SearchResultItem, b: SearchResultItem): number {
+function compareResults(a, b) {
   if (b.score !== a.score) return b.score - a.score;
   const nameCmp = a.company.name.localeCompare(b.company.name);
   if (nameCmp !== 0) return nameCmp;
@@ -328,12 +292,10 @@ function compareResults(a: SearchResultItem, b: SearchResultItem): number {
  * Builds an indexed, reusable hybrid search engine combining deterministic
  * exact/prefix/substring/token/CIN matching with gated Fuse.js fuzzy search.
  */
-export function createCompanySearchEngine(
-  companies: readonly Company[],
-): CompanySearchEngine {
+export function createCompanySearchEngine(companies) {
   const index = companies.map(buildIndexEntry);
 
-  const fuse = new Fuse<IndexedCompany>(index, {
+  const fuse = new Fuse(index, {
     includeScore: FUSE_CONFIG.includeScore,
     includeMatches: true,
     threshold: FUSE_CONFIG.threshold,
@@ -344,17 +306,17 @@ export function createCompanySearchEngine(
     keys: ['normalizedName', 'normalizedPreviousNames'],
   });
 
-  const sortedAllResults: SearchResultItem[] = [...companies]
+  const sortedAllResults = [...companies]
     .sort((a, b) => a.name.localeCompare(b.name) || a.cin.localeCompare(b.cin))
     .map((company) => ({
       company,
       score: 0,
-      matchType: 'name_exact' as const,
-      matchedField: 'name' as const,
+      matchType: 'name_exact',
+      matchedField: 'name',
       matchedValue: company.name,
     }));
 
-  function search(rawQuery: string): SearchResultItem[] {
+  function search(rawQuery) {
     const validation = validateSearchQuery(rawQuery);
     if (validation.isEmpty || validation.isInvalid) {
       return [];
@@ -366,8 +328,8 @@ export function createCompanySearchEngine(
     const compactCinQuery = normalizeCin(query);
     const isCinLike = looksLikeCinQuery(query);
 
-    const results: SearchResultItem[] = [];
-    const matchedIds = new Set<string>();
+    const results = [];
+    const matchedIds = new Set();
 
     // Pass 1: Deterministic exact, prefix, CIN, substring, and token matching
     for (const entry of index) {

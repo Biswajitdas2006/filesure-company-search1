@@ -1,9 +1,4 @@
-interface HeaderProps {
-  totalCompanies: number;
-  onReset: () => void;
-}
-
-export function Header({ totalCompanies, onReset }: HeaderProps) {
+export function Header({ totalCompanies, onReset }) {
   return (
     <header className="sticky top-0 z-30 border-b border-sage-border bg-white/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">

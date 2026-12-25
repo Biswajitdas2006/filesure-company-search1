@@ -50,17 +50,17 @@ A production-quality, self-contained Company Search Platform built for **FileSur
 
 ## Technology Stack
 
-- **Frontend**: React 19, TypeScript (strict mode), Vite 6, Tailwind CSS 4, Lucide React
+- **Frontend**: React 19, JavaScript (ES2022), Vite 6, Tailwind CSS 4, Lucide React
 - **Search**: Fuse.js 7 + native deterministic ranking & normalization
 - **Testing**: Vitest 3, React Testing Library, `@testing-library/user-event`, `@testing-library/jest-dom`
-- **Linting**: ESLint 9 with `typescript-eslint`, `eslint-plugin-react-hooks`, and `eslint-plugin-react-refresh`
+- **Linting**: ESLint 9 with `@eslint/js`, `eslint-plugin-react-hooks`, and `eslint-plugin-react-refresh`
 - **Hosting Config**: Vercel (`vercel.json` with SPA rewrites and security headers)
 
 ## Architecture Overview
 
 ```mermaid
 flowchart TD
-    U[User] --> UI[React App - App.tsx]
+    U[User] --> UI[React App - App.jsx]
     UI --> SB[SearchBar]
     UI --> SF[SearchFilters]
     UI --> EB[ExportButton]
@@ -106,13 +106,12 @@ filesure-company-search/
 ├── src/
 │   ├── components/                # Modular React UI components
 │   ├── data/companies.json        # Generated normalized + raw 600-company dataset
-│   ├── hooks/useCompanySearch.ts  # Search, debounce, filter & pagination hook
+│   ├── hooks/useCompanySearch.js  # Search, debounce, filter & pagination hook
 │   ├── services/                  # Pure data, search, filter & CSV modules
 │   ├── tests/                     # Vitest + React Testing Library test suites
-│   ├── types/company.ts           # Strict TypeScript interfaces
 │   ├── utils/                     # Normalization, validation, formatting, constants
-│   ├── App.tsx
-│   ├── main.tsx
+│   ├── App.jsx
+│   ├── main.jsx
 │   └── index.css
 ├── docs/                          # Architecture, HLD, LLD, search, data & test docs
 ├── ai-chats/README.md             # Instructions for unedited AI chat exports
@@ -168,14 +167,13 @@ Open the local URL printed by Vite (typically `http://localhost:5173`).
 ```bash
 npm test            # Run full Vitest + React Testing Library suite once
 npm run test:watch  # Run tests in watch mode
-npm run typecheck   # Run strict TypeScript checking (tsc -b --noEmit)
 npm run lint        # Run ESLint across src/
 ```
 
 ## Production Build
 
 ```bash
-npm run build       # Type-checks and builds production assets into dist/
+npm run build       # Builds production assets into dist/
 npm run preview     # Preview the built dist/ bundle locally
 ```
 

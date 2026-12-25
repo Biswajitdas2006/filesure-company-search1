@@ -1,5 +1,3 @@
-import type { MatchType } from '../types/company';
-
 export const ALL_FILTER_VALUE = 'ALL';
 
 export const MAX_QUERY_LENGTH = 120;
@@ -11,7 +9,7 @@ export const FUZZY_CIN_CONFIG = {
   minLength: 19,
   maxLength: 23,
   maxDistance: 2,
-} as const;
+};
 
 export const FUSE_CONFIG = {
   threshold: 0.38,
@@ -21,7 +19,7 @@ export const FUSE_CONFIG = {
   ignoreFieldNorm: true,
   includeScore: true,
   maxAllowedScore: 0.45,
-} as const;
+};
 
 export const CSV_HEADERS = [
   'company_number',
@@ -31,20 +29,14 @@ export const CSV_HEADERS = [
   'incorporated',
   'status',
   'paid_up_capital_inr',
-] as const;
+];
 
 /**
  * Curated example searches sourced directly from the supplied 600-company dataset
  * so users can immediately test exact duplicates, previous names, CINs,
  * abbreviations, punctuation normalization, and typo tolerance.
  */
-export interface SampleQuery {
-  label: string;
-  query: string;
-  hint: string;
-}
-
-export const SAMPLE_QUERIES: readonly SampleQuery[] = [
+export const SAMPLE_QUERIES = [
   {
     label: 'Manthan Logistics',
     query: 'Manthan Logistics',
@@ -77,7 +69,7 @@ export const SAMPLE_QUERIES: readonly SampleQuery[] = [
   },
 ];
 
-export const MATCH_TYPE_LABELS: Record<MatchType, string> = {
+export const MATCH_TYPE_LABELS = {
   cin_exact: 'Exact CIN',
   name_exact: 'Exact Name',
   previous_name_exact: 'Previous Name',
@@ -93,7 +85,7 @@ export const MATCH_TYPE_LABELS: Record<MatchType, string> = {
   cin_fuzzy: 'Fuzzy (CIN)',
 };
 
-export const STATUS_BADGE_STYLES: Record<string, { bg: string; text: string; border: string; dot: string }> = {
+export const STATUS_BADGE_STYLES = {
   Active: {
     bg: 'bg-emerald-50',
     text: 'text-emerald-800',
