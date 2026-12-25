@@ -177,17 +177,6 @@ npm run build       # Builds production assets into dist/
 npm run preview     # Preview the built dist/ bundle locally
 ```
 
-## Deployment Instructions (Vercel)
-
-1. Push this repository to GitHub (see below).
-2. Sign in to [Vercel](https://vercel.com) and click **Add New → Project**.
-3. Import the GitHub repository.
-4. Confirm settings (auto-detected via Vite):
-   - **Framework Preset**: `Vite`
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `dist`
-5. No environment variables are required. Click **Deploy**.
-6. `vercel.json` automatically configures SPA rewrites and security headers.
 
 ## GitHub Setup Instructions
 
